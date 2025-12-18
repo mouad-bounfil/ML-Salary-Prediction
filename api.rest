@@ -1,0 +1,17 @@
+## API Documentation
+
+### GET /
+GET http://localhost:8080/verify
+
+### POST /predict_salary
+POST http://localhost:8080/predict_salary
+Content-Type: application/json
+
+{
+    "role": "Data Scientist",
+    "location": "Tangier",
+    "level": "Mid",
+    "degree": "Masters",
+    "company_size": "Large",
+    "years_experience": 5.7
+}

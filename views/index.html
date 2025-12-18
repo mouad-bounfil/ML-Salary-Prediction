@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salary Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-stone-50 py-12 px-4 sm:px-6 lg:px-8"
+    style="
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        sans-serif;
+    "
+  >
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-6">
+          <div
+            class="flex items-center justify-center w-12 h-12 rounded-lg bg-black"
+          >
+            <svg
+              class="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-3xl font-bold text-black tracking-tight">
+              Salary Prediction
+            </h1>
+            <p class="text-sm text-stone-600 mt-0.5">
+              Get accurate salary estimates for tech roles
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-white rounded-xl border border-stone-200 shadow-sm p-8">
+        <form id="salary-prediction-form" class="space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Role -->
+            <div class="space-y-2">
+              <label
+                for="role"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Role
+              </label>
+              <select
+                id="role"
+                name="role"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%23292524%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[center_right_0.5rem] bg-no-repeat pr-10"
+                required
+              >
+                <option value="" disabled selected>Select a role</option>
+                <option value="Bi Engineer">BI Engineer</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Qa Engineer">QA Engineer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Devops Engineer">DevOps Engineer</option>
+                <option value="Ml Engineer">ML Engineer</option>
+              </select>
+            </div>
+
+            <!-- Level -->
+            <div class="space-y-2">
+              <label
+                for="level"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Level
+              </label>
+              <select
+                id="level"
+                name="level"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%23292524%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[center_right_0.5rem] bg-no-repeat pr-10"
+                required
+              >
+                <option value="" disabled selected>Select a level</option>
+                <option value="Intern">Intern</option>
+                <option value="Junior">Junior</option>
+                <option value="Mid">Mid</option>
+                <option value="Senior">Senior</option>
+                <option value="Lead">Lead</option>
+              </select>
+            </div>
+
+            <!-- Location -->
+            <div class="space-y-2">
+              <label
+                for="location"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Location
+              </label>
+              <select
+                id="location"
+                name="location"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%23292524%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[center_right_0.5rem] bg-no-repeat pr-10"
+                required
+              >
+                <option value="" disabled selected>Select a location</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Rabat">Rabat</option>
+                <option value="Fes">Fes</option>
+                <option value="Marrakech">Marrakech</option>
+                <option value="Tangier">Tangier</option>
+                <option value="Agadir">Agadir</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+
+            <!-- Degree -->
+            <div class="space-y-2">
+              <label
+                for="degree"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Degree
+              </label>
+              <select
+                id="degree"
+                name="degree"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%23292524%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[center_right_0.5rem] bg-no-repeat pr-10"
+                required
+              >
+                <option value="" disabled selected>Select a degree</option>
+                <option value="No Degree">No Degree</option>
+                <option value="Bachelors">Bachelors</option>
+                <option value="Masters">Masters</option>
+                <option value="Phd">PhD</option>
+              </select>
+            </div>
+
+            <!-- Company Size -->
+            <div class="space-y-2">
+              <label
+                for="company_size"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Company Size
+              </label>
+              <select
+                id="company_size"
+                name="company_size"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%23292524%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[center_right_0.5rem] bg-no-repeat pr-10"
+                required
+              >
+                <option value="" disabled selected>Select company size</option>
+                <option value="Small">Small</option>
+                <option value="Mid">Mid</option>
+                <option value="Large">Large</option>
+                <option value="Enterprise">Enterprise</option>
+              </select>
+            </div>
+
+            <!-- Years of Experience -->
+            <div class="space-y-2">
+              <label
+                for="years_experience"
+                class="block text-sm font-medium text-stone-950"
+              >
+                Years of Experience
+              </label>
+              <input
+                type="number"
+                id="years_experience"
+                name="years_experience"
+                class="w-full h-10 px-3 py-2 text-sm text-stone-950 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-950 focus:border-stone-950 transition-colors hover:border-stone-400 placeholder:text-stone-400"
+                placeholder="0"
+                min="0"
+                max="50"
+                step="0.5"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Result Display -->
+          <div id="result-container" class="hidden">
+            <div
+              class="relative overflow-hidden p-8 bg-black text-white rounded-lg border border-stone-900"
+            >
+              <div class="relative">
+                <p
+                  class="text-xs font-semibold text-stone-400 mb-3 uppercase tracking-wider"
+                >
+                  Predicted Annual Salary
+                </p>
+                <p
+                  id="prediction-result"
+                  class="text-5xl font-bold tracking-tight mb-4"
+                ></p>
+                <div class="flex items-center gap-2 text-stone-400">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <p class="text-xs">
+                    Based on your profile and current market data
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error Display -->
+          <div id="error-container" class="hidden">
+            <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div class="flex items-start gap-3">
+                <svg
+                  class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-red-900 mb-1">Error</p>
+                  <p id="error-message" class="text-sm text-red-700"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              type="submit"
+              id="submit-btn"
+              class="flex-1 inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-black rounded-md hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span
+                id="submit-text"
+                class="inline-flex items-center justify-center py-2"
+              >
+                Calculate Salary
+              </span>
+              <span
+                id="submit-loading"
+                class="hidden inline-flex items-center justify-center"
+              >
+                <svg
+                  class="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                Calculating...
+              </span>
+            </button>
+            <button
+              type="button"
+              id="reset-btn"
+              class="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-stone-700 bg-white border border-stone-300 rounded-md hover:bg-stone-50 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 transition-colors"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="mt-8">
+        <div
+          class="flex items-start gap-3 p-4 bg-stone-100 border border-stone-200 rounded-lg"
+        >
+          <svg
+            class="w-5 h-5 text-stone-500 flex-shrink-0 mt-0.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-stone-900 mb-1">
+              About this prediction
+            </p>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              This salary prediction is generated using machine learning models
+              trained on market data. Results should be used as estimates and
+              may vary based on individual circumstances, company policies, and
+              market conditions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("salary-prediction-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitText = document.getElementById("submit-text");
+      const submitLoading = document.getElementById("submit-loading");
+      const resultContainer = document.getElementById("result-container");
+      const errorContainer = document.getElementById("error-container");
+      const predictionResult = document.getElementById("prediction-result");
+      const errorMessage = document.getElementById("error-message");
+      const resetBtn = document.getElementById("reset-btn");
+
+      // Hide result/error containers initially
+      resultContainer.classList.add("hidden");
+      errorContainer.classList.add("hidden");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Hide previous results
+        resultContainer.classList.add("hidden");
+        errorContainer.classList.add("hidden");
+
+        // Disable submit button and show loading
+        submitBtn.disabled = true;
+        submitText.classList.add("hidden");
+        submitLoading.classList.remove("hidden");
+
+        try {
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData);
+          console.log(data);
+
+          // Convert years_experience to number
+          data.years_experience = parseFloat(data.years_experience);
+
+          const response = await fetch("/predict_salary", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const result = await response.json();
+
+          // Display result
+          const salary = result.prediction.toLocaleString("en-US", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          });
+
+          predictionResult.textContent = salary + " MAD";
+          resultContainer.classList.remove("hidden");
+          errorContainer.classList.add("hidden");
+
+          // Smooth scroll to result
+          setTimeout(() => {
+            resultContainer.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          }, 100);
+        } catch (error) {
+          console.error("Error:", error);
+          errorMessage.textContent =
+            error.message ||
+            "An error occurred while predicting salary. Please try again.";
+          errorContainer.classList.remove("hidden");
+          resultContainer.classList.add("hidden");
+        } finally {
+          // Re-enable submit button
+          submitBtn.disabled = false;
+          submitText.classList.remove("hidden");
+          submitLoading.classList.add("hidden");
+        }
+      });
+
+      // Reset button functionality
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        resultContainer.classList.add("hidden");
+        errorContainer.classList.add("hidden");
+      });
+    </script>
+  </body>
+</html>
